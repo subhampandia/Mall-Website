@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mall Admin Panel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container py-4">
+  <h2 class="mb-4 text-center">🏢 Mall Admin Panel</h2>
+
+  <!-- ADD STORE -->
+  <div class="card mb-4">
+    <div class="card-header fw-bold">Add Store</div>
+    <div class="card-body row g-2">
+      <input id="sName" class="form-control" placeholder="Store Name">
+      <input id="sDesc" class="form-control" placeholder="Description">
+      <input id="sFloor" class="form-control" placeholder="Floor (Ground / First)">
+      <input id="sImage" class="form-control" placeholder="Image Path">
+      <input id="sVideo" class="form-control" placeholder="Video URL (optional)">
+      <select id="sType" class="form-control">
+        <option value="">No Video</option>
+        <option value="youtube">YouTube</option>
+        <option value="mp4">MP4</option>
+      </select>
+      <button class="btn btn-primary mt-2" onclick="addStore()">Add Store</button>
+    </div>
+  </div>
+
+  <!-- STORE LIST -->
+  <div class="card mb-4">
+    <div class="card-header fw-bold">Stores</div>
+    <ul class="list-group list-group-flush" id="storeList"></ul>
+  </div>
+
+  <!-- ADD EVENT -->
+  <div class="card mb-4">
+    <div class="card-header fw-bold">Add Event</div>
+    <div class="card-body row g-2">
+      <input id="eTitle" class="form-control" placeholder="Event Title">
+      <input id="eDate" class="form-control" placeholder="Date">
+      <input id="eTime" class="form-control" placeholder="Time">
+      <input id="eDesc" class="form-control" placeholder="Description">
+      <input id="eVideo" class="form-control" placeholder="Video URL">
+      <select id="eType" class="form-control">
+        <option value="youtube">YouTube</option>
+        <option value="mp4">MP4</option>
+      </select>
+      <button class="btn btn-success mt-2" onclick="addEvent()">Add Event</button>
+    </div>
+  </div>
+
+  <!-- EVENT LIST -->
+  <div class="card">
+    <div class="card-header fw-bold">Events</div>
+    <ul class="list-group list-group-flush" id="eventList"></ul>
+  </div>
+
+</div>
+<button class="btn btn-danger mb-3" onclick="logout()">Logout</button>
+
+<script>
+  function logout() {
+    localStorage.removeItem("adminLoggedIn");
+    window.location.href = "index.html";
+  }
+</script>
+
+<script>
+  if (localStorage.getItem("adminLoggedIn") !== "true") {
+    window.location.href = "login.html";
+  }
+</script>
+
+<script src="js/admin.js"></script>
+</body>
+</html>
